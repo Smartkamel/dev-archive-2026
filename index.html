@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Developer Field Archive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='13' font-weight='700'%3E26%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive 2026 engineering archive combining live GitHub, Dev.to, package registry stats, and cryptographic Solana Memo timestamping." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="brand-mark">
+          <span class="year-badge">2026</span>
+          <span class="brand-title">Developer Field Archive</span>
+        </div>
+        <div class="masthead-links">
+          <a href="https://github.com/Smartkamel/dev-archive-2026" target="_blank" rel="noopener noreferrer">Source code</a>
+          <a href="https://github.com/Smartkamel" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://dev.to/smartkamel" target="_blank" rel="noopener noreferrer">DEV profile</a>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading">A verifiable ledger of what I shipped in 2026</h1>
+          <p id="hero-summary" class="hero-lead">
+            Pulling live GitHub repositories, merged upstream pull requests, DEV articles, package downloads, and a live Solana RPC block anchor into one portable 2026 archive. Load your own handles below to generate and stamp your personal archive.
+          </p>
+        </div>
+
+        <form id="loader-form" class="loader-panel" aria-label="Load personal 2026 archive">
+          <div class="field-row">
+            <label for="input-github">GitHub username</label>
+            <input id="input-github" name="github" type="text" value="Smartkamel" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field-row">
+            <label for="input-devto">DEV username</label>
+            <input id="input-devto" name="devto" type="text" value="smartkamel" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field-row">
+            <label for="input-solana">Solana address (optional)</label>
+            <input id="input-solana" name="solana" type="text" placeholder="Base58 public key for wallet lookup" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="loader-actions">
+            <button type="submit" id="btn-load" class="btn btn-primary">Load archive</button>
+            <button type="button" id="btn-reset" class="btn btn-secondary">Reset to Smartkamel</button>
+          </div>
+          <p id="loader-status" class="status-note" role="status" aria-live="polite">Showing Smartkamel verified 2026 baseline with live registry sync.</p>
+        </form>
+      </div>
+    </header>
+
+    <main>
+      <section class="ledger-strip" aria-label="2026 summary metrics">
+        <div class="metric-cell">
+          <span class="metric-label">Public repositories</span>
+          <strong id="stat-repos" class="metric-value">6</strong>
+          <span id="stat-repos-sub" class="metric-sub">Pinned open source projects</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Merged upstream PRs</span>
+          <strong id="stat-prs" class="metric-value">11</strong>
+          <span id="stat-prs-sub" class="metric-sub">timm, Hugging Face, Kornia, MCP</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Package downloads</span>
+          <strong id="stat-downloads" class="metric-value">1,976</strong>
+          <span id="stat-downloads-sub" class="metric-sub">npm, PyPI, and HF Datasets</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Published DEV articles</span>
+          <strong id="stat-articles" class="metric-value">8</strong>
+          <span id="stat-articles-sub" class="metric-sub">Technical deep dives and audits</span>
+        </div>
+      </section>
+
+      <section class="archive-section" aria-labelledby="timeline-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="timeline-heading">2026 Shipping Ledger</h2>
+            <p class="section-sub">Every major package, upstream patch, dataset, and technical writeup archived in sequence.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter archive entries">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="tool" role="tab" aria-selected="false">Tools and packages</button>
+            <button type="button" class="filter-btn" data-filter="pr" role="tab" aria-selected="false">Merged PRs</button>
+            <button type="button" class="filter-btn" data-filter="research" role="tab" aria-selected="false">Datasets and Spaces</button>
+            <button type="button" class="filter-btn" data-filter="article" role="tab" aria-selected="false">Articles</button>
+          </div>
+        </div>
+
+        <div id="timeline-list" class="timeline-list"></div>
+      </section>
+
+      <section class="solana-section" aria-labelledby="solana-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="solana-heading">Solana Archive Proof and On Chain Stamp</h2>
+            <p class="section-sub">
+              Anchor a deterministic SHA 256 digest of this 2026 archive to the Solana Memo program so the year end record stays tamper evident.
+            </p>
+          </div>
+          <div class="network-switch" role="group" aria-label="Solana network selector">
+            <button type="button" class="net-btn is-active" data-network="mainnet-beta">Mainnet Beta</button>
+            <button type="button" class="net-btn" data-network="devnet">Devnet</button>
+          </div>
+        </div>
+
+        <div class="solana-grid">
+          <div class="solana-panel">
+            <h3>Live Solana RPC Anchor</h3>
+            <dl class="rpc-facts">
+              <div>
+                <dt>Network</dt>
+                <dd id="sol-network" class="mono">mainnet-beta</dd>
+              </div>
+              <div>
+                <dt>Current slot</dt>
+                <dd id="sol-slot" class="mono">Connecting to Solana RPC...</dd>
+              </div>
+              <div>
+                <dt>Block height</dt>
+                <dd id="sol-height" class="mono">Pending</dd>
+              </div>
+              <div>
+                <dt>Recent blockhash</dt>
+                <dd id="sol-hash" class="mono">Pending</dd>
+              </div>
+              <div id="sol-wallet-row" class="hidden">
+                <dt>Wallet balance</dt>
+                <dd id="sol-balance" class="mono"></dd>
+              </div>
+            </dl>
+            <div class="panel-actions">
+              <button type="button" id="btn-refresh-rpc" class="btn btn-secondary">Refresh Solana slot</button>
+            </div>
+          </div>
+
+          <div class="solana-panel proof-panel">
+            <h3>Canonical Archive Digest</h3>
+            <div class="digest-box">
+              <span class="digest-label">Archive SHA 256</span>
+              <code id="archive-digest" class="digest-code">Computing digest...</code>
+            </div>
+            <div class="digest-box">
+              <span class="digest-label">Solana Memo payload (MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr)</span>
+              <code id="memo-payload" class="digest-code">Preparing memo...</code>
+            </div>
+            <div class="panel-actions">
+              <button type="button" id="btn-stamp-wallet" class="btn btn-emerald">Stamp on Solana with wallet</button>
+              <button type="button" id="btn-copy-memo" class="btn btn-secondary">Copy Memo JSON</button>
+              <button type="button" id="btn-download-card" class="btn btn-primary">Download 2026 Certificate PNG</button>
+            </div>
+            <p id="solana-action-status" class="status-note" role="status" aria-live="polite">
+              No wallet extension is required to verify or export. Connect Phantom or Solflare to submit a real Memo transaction, or copy the JSON payload for the Solana CLI.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="highlights-section" aria-labelledby="highlights-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="highlights-heading">What 2026 Taught Me About Diagnostics</h2>
+            <p class="section-sub">Three recurring patterns from auditing real LoRA weights, RAG pipelines, and coding agent traces.</p>
+          </div>
+        </div>
+
+        <div class="notes-grid">
+          <article class="note-column">
+            <h3>Averages hide silent failures</h3>
+            <p>
+              Across 30 public Hugging Face LoRA adapters (2,940 layers audited on CPU with lorascope), 40% carried collapsed or identically zero layers while looking healthy by loss curve and file size.
+            </p>
+          </article>
+          <article class="note-column">
+            <h3>Zero upload tools get tried faster</h3>
+            <p>
+              Moving SVD math, RAG retrieval evaluation, and JSONL session auditing into client side browser Spaces let developers drop private files with zero trust friction.
+            </p>
+          </article>
+          <article class="note-column">
+            <h3>Verification beats summaries</h3>
+            <p>
+              From fixing double gradient scaling in PyTorch Lightning to catching MCP tool schema drift in AgentShunt, small deterministic checks caught bugs that manual reviews missed.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built by <a href="https://github.com/Smartkamel" target="_blank" rel="noopener noreferrer">Smartkamel</a> for the DEV New Year Challenge. Runs completely in your browser with zero backend servers.</p>
+    </footer>
+  </div>
+
+  <canvas id="cert-canvas" width="1200" height="630" class="hidden" aria-hidden="true"></canvas>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
